@@ -10,8 +10,19 @@ from tests.conftest import FakeUnitOfWork
 
 JWT_SECRET = "test-secret-key-that-is-long-enough"
 
+# _test_settings = Settings(
+#     database_url="postgresql+asyncpg://fake:fake@localhost/fake",  # pyright: ignore[reportCallIssue]
+#     jwt_secret=JWT_SECRET,
+#     jwt_algorithm="HS256",
+#     jwt_expire_hours=24,
+#     jwt_refresh_expire_days=30,
+# )
 _test_settings = Settings(
-    database_url="postgresql+asyncpg://fake:fake@localhost/fake",  # pyright: ignore[reportCallIssue]
+    postgres_host="localhost",
+    postgres_database_name="fake",
+    postgres_password="fake",
+    postgres_port=5432,
+    postgres_username="fake",
     jwt_secret=JWT_SECRET,
     jwt_algorithm="HS256",
     jwt_expire_hours=24,
