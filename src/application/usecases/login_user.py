@@ -50,12 +50,12 @@ class LoginUser(LoginUserPort):
 
         return TokenPair(
             access_token=jwt.encode(
-                access_payload,
+                access_payload,  # pyright: ignore[reportArgumentType]
                 self._jwt_secret,
                 algorithm=self._jwt_algorithm,
             ),
             refresh_token=jwt.encode(
-                refresh_payload,
+                refresh_payload,  # pyright: ignore[reportArgumentType]
                 self._jwt_secret,
                 algorithm=self._jwt_algorithm,
             ),

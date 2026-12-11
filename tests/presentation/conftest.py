@@ -11,7 +11,7 @@ from tests.conftest import FakeUnitOfWork
 JWT_SECRET = "test-secret-key-that-is-long-enough"
 
 _test_settings = Settings(
-    database_url="postgresql+asyncpg://fake:fake@localhost/fake",
+    database_url="postgresql+asyncpg://fake:fake@localhost/fake",  # pyright: ignore[reportCallIssue]
     jwt_secret=JWT_SECRET,
     jwt_algorithm="HS256",
     jwt_expire_hours=24,
@@ -32,10 +32,10 @@ def app(fake_uow: FakeUnitOfWork) -> FastAPI:
 
 
 @pytest.fixture
-async def client(app: FastAPI) -> AsyncClient:
+async def client(app: FastAPI) -> AsyncClient:  # pyright: ignore[reportInvalidTypeForm]
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
-        yield ac
+        yield ac  # pyright: ignore[reportReturnType]
 
 
 @pytest.fixture

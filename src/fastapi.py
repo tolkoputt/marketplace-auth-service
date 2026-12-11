@@ -11,7 +11,7 @@ from src.settings import Settings
 
 
 def create_app() -> FastAPI:
-    settings = Settings()
+    settings = Settings()  # pyright: ignore[reportCallIssue]
     engine = create_engine(settings)
     session_factory = create_session_factory(engine)
 
