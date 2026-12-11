@@ -1,6 +1,6 @@
 from httpx import AsyncClient
 
-from tests.presentation.conftest import JWT_SECRET
+from tests.presentation.conftest import JWT_SECRET  # noqa: F401
 
 
 async def test_register_success(client: AsyncClient) -> None:
