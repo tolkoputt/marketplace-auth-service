@@ -33,9 +33,13 @@ make run
 
 ## Переменные окружения
 
-| Переменная               | По умолчанию                                                    | Описание                        |
-|--------------------------|-----------------------------------------------------------------|---------------------------------|
-| `DATABASE_URL`           | `postgresql+asyncpg://postgres:postgres@localhost:5433/auth_db` | Строка подключения к PostgreSQL |
+| Переменная               | По умолчанию | Описание                        |
+|--------------------------|--------------|---------------------------------|
+| `POSTGRES_HOST`          | `localhost`  | Хост PostgreSQL                 |
+| `POSTGRES_PORT`          | `5433`       | Порт PostgreSQL                 |
+| `POSTGRES_DATABASE_NAME` | `auth_db`    | Имя базы данных                 |
+| `POSTGRES_USERNAME`      | `postgres`   | Пользователь PostgreSQL         |
+| `POSTGRES_PASSWORD`      | `postgres`   | Пароль PostgreSQL               |
 | `JWT_SECRET`             | `change-me`                                                     | Секрет для подписи JWT          |
 | `JWT_ALGORITHM`          | `HS256`                                                         | Алгоритм подписи                |
 | `JWT_EXPIRE_HOURS`       | `24`                                                            | Время жизни access-токена (ч)   |
